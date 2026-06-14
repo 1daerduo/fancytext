@@ -178,22 +178,23 @@ export default function Home() {
         <h3 className="text-lg font-semibold text-gray-700 mb-4 text-center">📱 社交平台预设模板</h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {[
-            { name: 'Instagram 用户名', template: (t: string) => results.find(r => r.id === 'bold')?.result || t },
-            { name: 'TikTok 简介', template: (t: string) => results.find(r => r.id === 'cjk-decorated')?.result || t },
-            { name: 'Discord 昵称', template: (t: string) => results.find(r => r.id === 'bold-script')?.result || t },
-            { name: '微信昵称', template: (t: string) => results.find(r => r.id === 'cjk-circle')?.result || t },
-          ].map((preset, i) => (
-            <button
-              key={i}
-              onClick={() => {
-                const result = preset.template(inputText);
-                copyToClipboard(result, 'preset-' + i);
-              }}
-              className="p-3 bg-white border border-gray-200 rounded-lg hover:border-blue-300 hover:bg-blue-50 transition-colors text-sm"
-            >
-              {preset.name}
-            </button>
-          ))}
+            { name: 'Instagram 用户名', id: 'bold' },
+            { name: 'TikTok 简介', id: 'decorated' },
+            { name: 'Discord 昵称', id: 'bold-script' },
+            { name: '微信昵称', id: 'cjk-circle' },
+          ].map((preset, i) => {
+            const result = results.find(r => r.id === preset.id)?.result || inputText;
+            return (
+              <button
+                key={i}
+                onClick={() => copyToClipboard(result, 'preset-' + i)}
+                className="p-3 bg-white border border-gray-200 rounded-lg hover:border-blue-300 hover:bg-blue-50 transition-colors text-sm text-left"
+              >
+                <div className="text-xs text-gray-400">{preset.name}</div>
+                <div className="mt-1 font-mono text-sm truncate">{result.substring(0, 12)}</div>
+              </button>
+            );
+          })}
         </div>
       </div>
 
